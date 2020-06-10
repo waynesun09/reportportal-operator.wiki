@@ -101,7 +101,7 @@ Validate the bundle file
 
 ```console
 $ operator-sdk bundle validate deploy/olm-catalog/reportportal-operator
-``
+```
 
 ## Create bundle image
 The default bundle create image builder is docker, make sure you have installed latest docker on you host and docker daemon is running.
