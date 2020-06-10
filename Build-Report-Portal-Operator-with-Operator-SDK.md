@@ -86,7 +86,7 @@ An Operator Bundle is a container image that stores Kubernetes manifests and met
 Run operator-sdk CSV generate command
 
 ```
-$ operator-sdk generate csv --csv-version 0.0.1 --make-manifests=false --update-crds
+$ operator-sdk generate csv --csv-version 0.0.1 --update-crds
 ```
 
 Invoking operator-sdk bundle create creates annotations `metadata` and a `bundle.Dockerfile` for the operator:
@@ -97,10 +97,33 @@ $ operator-sdk bundle create --generate-only
 
 Then need to update the CSV descriptions and specs. Check [CSV fileds](https://sdk.operatorframework.io/docs/olm-integration/generating-a-csv/#csv-fields) for what's required, with ansible based Operator build with the SDK,  most `spec.customresourcedefinitions` fields need to be manually updated. 
 
-## Package operator application
-Use [operator-courier](https://github.com/operator-framework/operator-courier) [5] to package and push the operator application to quay.io
+Validate the bundle file
 
-Check [Pre-Requisites](https://github.com/operator-framework/community-operators/blob/772ef722f32042d1f865bdf9a74fe3339ed56b88/docs/testing-operators.md#pre-requisites) part with packaging and push the application to quay.io
+```console
+$ operator-sdk bundle validate deploy/olm-catalog/reportportal-operator
+``
+
+## Create bundle image
+The default bundle create image builder is docker, make sure you have installed latest docker on you host and docker daemon is running.
+
+Podman did not support Docker v2.2 format yet, while v2.1 schema format is not supported by the operator registry.
+
+```console
+$ sudo operator-sdk bundle create quay.io/waynesun09/rp5-bundle-operator:v0.0.1 --channels alpha
+```
+
+The channel must be same in the metadata/annotations.yaml
+
+Push the bundle image to quay.io
+
+```console
+$ sudo docker push quay.io/waynesun09/rp5-bundle-operator:v0.0.1
+```
+
+## Create operator registry
+Use `operator-registry` to build a registry index image which include the operator application to quay.io
+
+Check [operator-registry](https://github.com/operator-framework/operator-registry) [5] to create Bundle images and Operators Index.
 
 Then follow the guide with testing.
 
@@ -136,6 +159,6 @@ Build Ansible based Operator is easy with Operator SDK if you already have an An
 
 [4] https://github.com/waynesun09/reportportal-operator
 
-[5] https://github.com/operator-framework/operator-courier
+[5] https://github.com/operator-framework/operator-registry
 
 [6] https://github.com/operator-framework/community-operators/
