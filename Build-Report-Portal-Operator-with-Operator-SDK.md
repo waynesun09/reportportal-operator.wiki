@@ -104,7 +104,7 @@ $ operator-sdk bundle validate deploy/olm-catalog/reportportal-operator
 ```
 
 ## Create bundle image
-The default bundle create image builder is docker, make sure you have installed latest docker on you host and docker daemon is running.
+The default bundle create image builder is docker, make sure you have installed the latest docker on your host and docker daemon is running.
 
 Podman did not support Docker v2.2 format yet, while v2.1 schema format is not supported by the operator registry.
 
@@ -120,12 +120,12 @@ Push the bundle image to quay.io
 $ sudo docker push quay.io/waynesun09/rp5-bundle-operator:v0.0.1
 ```
 
-## Create operator registry
-Use `operator-registry` to build a registry index image which include the operator application to quay.io
+## Create operator index registry
+Use `operator-registry` to build a registry index image which includes the operator bundle image to quay.io
 
 Check [operator-registry](https://github.com/operator-framework/operator-registry) [5] to create Bundle images and Operators Index.
 
-Make sure to use docker as Podman did not support docker v2.2 schema format (https://github.com/containers/buildah/issues/2317).
+Make sure to use docker as Podman did not support the docker v2.2 schema format (https://github.com/containers/buildah/issues/2317).
 
 Then follow the guide with testing.
 
@@ -149,7 +149,7 @@ Fix the failed test and retest until all Pass.
 Check [ReportPortal Operator README](https://github.com/waynesun09/reportportal-operator/blob/master/README.md) page for more detail.
 
 # Conclusion
-Build Ansible based Operator is easy with Operator SDK if you already have an Ansible role for deploying your application in k8s, the difficulties lie with understanding what Kubernetes APIs, Operator, OLM, Operator application is and understand the steps SDK create. Also there might be missing part like openAPI validation and CRD specs not easy to find, which better check with other [community operator projects](https://github.com/operator-framework/community-operators/) [6].
+Build Ansible based Operator is easy with Operator SDK if you already have an Ansible role for deploying your application in k8s, the difficulties lie with understanding what Kubernetes APIs, Operator, OLM, Operator application is and understand the steps SDK create. Also, there might be missing parts like openAPI validation and CRD specs not easy to find, which better check with other [community operator projects](https://github.com/operator-framework/community-operators/) [6].
 
 # Reference
 
