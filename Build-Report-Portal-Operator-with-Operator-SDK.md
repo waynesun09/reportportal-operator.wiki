@@ -125,6 +125,8 @@ Use `operator-registry` to build a registry index image which include the operat
 
 Check [operator-registry](https://github.com/operator-framework/operator-registry) [5] to create Bundle images and Operators Index.
 
+Make sure to use docker as Podman did not support docker v2.2 schema format (https://github.com/containers/buildah/issues/2317).
+
 Then follow the guide with testing.
 
 # Run scorecard
